@@ -1,0 +1,11 @@
+build/
+.DS_Store
+demo/out/
+demo/clips/*.mov
+
+# never commit key material
+.testkeys/
+keys.db
+*.db/
+*.info
+priv_validator_key.json

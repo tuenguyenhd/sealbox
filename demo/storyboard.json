@@ -1,0 +1,73 @@
+{
+  "title": "Sealbox demo",
+  "output": "sealbox-demo.mp4",
+  "theme": {
+    "bg": "#f2eadb", "bg2": "#ece2cf", "fg": "#1b1512", "muted": "#6b5d52",
+    "accent": "#c8281e", "accent2": "#b8892f", "good": "#3f7a52", "bad": "#c8281e",
+    "card": "#e6dac4", "bar": "#1b1512", "bar_fg": "#f2eadb", "bar_opacity": 0.9,
+    "serif": "Gloock", "sans": "Schibsted Grotesk", "fonts": "../brand/fonts"
+  },
+  "scenes": [
+    { "id": "hook", "type": "statement", "text": "At Lunar New Year, a red envelope can change hands twice before anyone opens it.", "duration": 5 },
+    { "id": "turn", "type": "statement", "text": "GNOT can't do that.", "size": 110, "duration": 3 },
+    {
+      "id": "problem", "type": "diagram", "step_seconds": 4,
+      "caption": "Coins stop at the first address. A claim link gets used up.",
+      "steps": [
+        { "rows": [
+          { "label": "Send coins", "nodes": ["A", "B's address"], "note": "The coins stop at B." }
+        ] },
+        { "rows": [
+          { "label": "Send coins", "nodes": ["A", "B's address"], "note": "The coins stop at B." },
+          { "label": "Claim link", "nodes": ["A", "Link", { "text": "First opener", "style": "bad" }], "note": "Whoever opens it first uses it up." }
+        ] },
+        { "rows": [
+          { "label": "Send coins", "nodes": [{ "text": "A", "style": "faded" }, { "text": "B's address", "style": "faded" }] },
+          { "label": "Claim link", "nodes": [{ "text": "A", "style": "faded" }, { "text": "Link", "style": "faded" }, { "text": "First opener", "style": "faded" }] },
+          { "label": "Sealbox", "nodes": ["A", "B", "C", { "text": "C opens", "style": "good" }], "note": "Handed on twice, opened once." }
+        ] }
+      ]
+    },
+    { "id": "title", "type": "image", "src": "../docs/cover.svg", "caption": "A box of GNOT that lives in your wallet.", "duration": 6 },
+    {
+      "id": "why-gno", "type": "cards", "heading": "Why it fits Gno.land", "duration": 13,
+      "caption": "One small contract that anyone can read and reuse.",
+      "cards": [
+        { "title": "A wallet can hold it", "body": "Each box is a standard GRC721 token, so NFT tools can hold and send it." },
+        { "title": "Reuse it in ten lines", "body": "The raffle realm in the repo uses boxes as prizes with plain NFT calls." },
+        { "title": "Small and finished", "body": "One realm without an admin key or a server. The code that pays you is on-chain." }
+      ]
+    },
+    { "id": "seal", "type": "clip", "src": "../docs/flow/01-sealed.png", "duration": 8,
+      "shot": "Alice seals 8 GNOT with a Lunar New Year note and gets box #1",
+      "caption": "Alice seals 8 GNOT. She holds box #1.", "badge": "Local chain · rehearsal" },
+    { "id": "pass1", "type": "clip", "src": "../docs/flow/02-alice-to-bob.png", "duration": 6,
+      "shot": "A plain NFT transfer: Alice to Bob",
+      "caption": "She hands it to Bob, unopened.", "badge": "Local chain · rehearsal" },
+    { "id": "pass2", "type": "clip", "src": "../docs/flow/03-bob-to-carol.png", "duration": 7,
+      "shot": "Bob to Carol; the 8 GNOT stays in the realm",
+      "caption": "Bob hands it to Carol. The coins never moved.", "badge": "Local chain · rehearsal" },
+    { "id": "open", "type": "clip", "src": "../docs/flow/04-opened.png", "duration": 8,
+      "shot": "Alice's open is refused; Carol opens and receives 8 GNOT",
+      "caption": "Alice can't open it now. Carol can, once.", "badge": "Local chain · rehearsal" },
+    { "id": "raffle", "type": "clip", "src": "../docs/flow/06-raffle-drawn.png", "duration": 7,
+      "shot": "The prize box realm raffles box #3 and hands it to the winner unopened",
+      "caption": "Another realm raffles a box as a prize.", "badge": "Local chain · rehearsal" },
+    { "id": "tests", "type": "clip", "src": "clips/tests.png", "duration": 7,
+      "shot": "Real gno test -v output, the solvency test highlighted",
+      "caption": "17 tests. The realm always holds what it owes." },
+    {
+      "id": "status", "type": "checklist", "heading": "Where it stands", "duration": 7,
+      "items": [
+        { "text": "Live on Onyx testnet", "done": false },
+        { "text": "Live on Gno.land mainnet", "done": false },
+        { "text": "Standard GRC721 token", "done": true },
+        { "text": "Nobody can pause or change it", "done": true },
+        { "text": "17 tests cover every rule", "done": true },
+        { "text": "Audited", "done": false }
+      ]
+    },
+    { "id": "end", "type": "end", "name": "Sealbox", "tagline": "Pass it on. Open it once.", "duration": 5,
+      "links": ["getsealbox.xyz", "github.com/<you>/sealbox"] }
+  ]
+}

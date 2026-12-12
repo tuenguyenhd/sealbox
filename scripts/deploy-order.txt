@@ -1,0 +1,3 @@
+p/tavern/sealbox
+r/tavern/sealbox
+r/tavern/prizebox
