@@ -6,7 +6,7 @@
 
 <!-- 10-second GIF here: seal, pass, pass, open. -->
 
-[Live on mainnet](https://gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox) · [Testnet](https://onyx.testnets.gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox) · [Video](<youtube link>) · [Try it in 60 seconds](#try-it-in-60-seconds) · [How it works, step by step](docs/FLOW.md)
+[Live on mainnet](https://gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox) · [Testnet](https://onyx.testnets.gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox) · [Video](https://youtu.be/7swIiyo1BlE) · [Try it in 60 seconds](#try-it-in-60-seconds) · [How it works, step by step](docs/FLOW.md)
 
 *Inspired by Bearer (NEAR Hackathon 2026), rebuilt for Gno.land as a standard GRC721.*
 

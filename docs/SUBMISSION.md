@@ -54,7 +54,7 @@ Keep "realm", "escrow", "gift app" and "Onyx testnet" out of the title and one-l
 - Testnet realm: `https://onyx.testnets.gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox`
 - Example realm: `https://gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/prizebox`
 - Repo: `https://github.com/tuenguyenhd/sealbox`
-- Video: `<unlisted YouTube URL>`, not a file in the repo
+- Video: `https://youtu.be/7swIiyo1BlE`
 
 ## Images
 
