@@ -65,6 +65,22 @@ A gift link or a time-locked claim promises coins to one person, and the first c
 
 The same idea exists elsewhere. Bearer did it on NEAR, and ERC-6551 lets any Ethereum NFT own a wallet. Sealbox is the Gno.land version: about 650 lines for the package and the realm, with every rule tested.
 
+## Pillars
+
+Three rules decide every design question. Each has a test for when two options compete.
+
+| Pillar | Meaning | When choosing between two options, pick the one that |
+| --- | --- | --- |
+| **Pass it on** | A box moves like any NFT, any number of times | works with wallets and markets that already handle GRC721 |
+| **Open once** | The holder opens it a single time and gets everything inside | keeps the payout to one step, done in full |
+| **Nothing to trust** | The code holds the coins; no person can step in | leaves no one with a special key |
+
+What these rule out:
+
+- An admin key or pause switch would break **Nothing to trust**, so the realm has neither.
+- Partial withdrawals would break **Open once**, so a box pays out in full or stays sealed.
+- A custom transfer format would break **Pass it on**, so moves use the GRC721 calls.
+
 ## Guarantees
 
 Every rule is enforced in code and covered by a test.
@@ -125,6 +141,8 @@ The bookkeeping also ships as a pure package, `p/g1xeju3wvf85zn2zwws7u829dtc7ztl
 - Coins sent to the realm address directly, outside Seal or TopUp, stay there. There is no admin to sweep them.
 
 ## Roadmap
+
+A gift is used once, so Sealbox grows through the apps that reuse it, each bringing new boxes: a raffle today, then trades and seasonal campaigns.
 
 1. Swap a sealed box through Trade Window, a hackathon entry that trades NFTs between two people.
 2. GRC20 tokens inside a box.

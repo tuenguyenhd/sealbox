@@ -41,6 +41,8 @@ Add these on Wednesday or Thursday after the mainnet deploy. A build submitted b
 Keep "realm", "escrow", "gift app" and "Onyx testnet" out of the title and one-liner. At least six other entries send GNOT as gifts (Coo, Lantern Post, Lucky Parcel, Someday, WarmPocket, MintMark), so the pitch is the box in the wallet, not gifting.
 
 **Description:**
+> Like a red envelope you can pass on unopened, and also a GRC721 token any realm can reuse.
+>
 > At Lunar New Year, a red envelope can change hands twice before anyone opens it. GNOT can't do that. Coins sent to an address stop there, and a claim link is used up by whoever opens it first.
 >
 > Sealbox puts GNOT in a box that is a standard GRC721 token. Whoever holds the token can open the box, once, and receive what is inside. Until then it can be passed on, sold, auctioned or raffled with tools that already handle NFTs, and anyone can check the amount without opening it. Its TokenURI is the box card as an image, the format the Adena wallet uses for NFTs.
