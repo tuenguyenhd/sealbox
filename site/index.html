@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sealbox: pass it on, open it once</title>
+<meta name="description" content="A box of GNOT that lives in your wallet. Hand it on unopened; whoever holds it can open it, once. Built on Gno.land.">
+<meta property="og:title" content="Sealbox">
+<meta property="og:description" content="A box of GNOT that lives in your wallet. Hand it on unopened; whoever holds it can open it, once.">
+<meta property="og:image" content="https://getsealbox.xyz/img/og.png">
+<meta property="og:url" content="https://getsealbox.xyz">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/img/stamp.svg">
+<link rel="icon" type="image/png" href="/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<style>
+@font-face { font-family: "Gloock"; src: url(/fonts/Gloock-Regular.ttf) format("truetype"); font-display: swap; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("/fonts/SchibstedGrotesk[wght].ttf") format("truetype"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Spline Sans Mono"; src: url("/fonts/SplineSansMono[wght].ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+
+:root {
+  --paper: #f2eadb; --paper-2: #e9dfcb; --ink: #1b1512; --muted: #6b5d52;
+  --red: #c8281e; --rule: #d6c8ae; --night: #171310;
+  --serif: "Gloock", Georgia, serif; --sans: "Schibsted Grotesk", system-ui, sans-serif; --mono: "Spline Sans Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); overflow-x: hidden; }
+body { margin: 0; font: 18px/1.55 var(--sans); }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.mark { display: flex; align-items: center; gap: 10px; font: 26px var(--serif); text-decoration: none; }
+.mark img { width: 34px; height: 34px; }
+nav a { margin-left: 26px; font-size: 15px; text-decoration: none; color: var(--muted); }
+nav a:hover { color: var(--ink); }
+
+.hero { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 48px; align-items: center; padding: 56px 0 72px; }
+.eyebrow { font: 14px/1 var(--mono); letter-spacing: .04em; color: var(--red); margin: 0 0 22px; }
+h1 { font: clamp(54px, 7.4vw, 96px)/0.95 var(--serif); margin: 0 0 26px; letter-spacing: -0.01em; }
+h1 em { font-style: normal; color: var(--red); }
+.lede { font-size: 21px; max-width: 30em; margin: 0 0 34px; }
+.actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 13px 22px; border-radius: 3px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1.5px solid var(--ink); }
+.btn.solid { background: var(--ink); color: var(--paper); }
+.btn:hover { transform: translateY(-1px); }
+
+.cards { position: relative; height: 420px; }
+.cards img.box { position: absolute; width: 330px; box-shadow: 0 18px 40px -18px rgba(27,21,18,.45); }
+.cards img.b1 { left: 0; top: 10px; transform: rotate(-5deg); }
+.cards img.b2 { left: 40px; top: 215px; transform: rotate(3deg); }
+.cards img.stamp { position: absolute; right: 0; bottom: 0; width: 130px; transform: rotate(-8deg); opacity: .92; }
+
+.status { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 16px 0; font: 14px var(--mono); color: var(--muted); display: flex; gap: 34px; flex-wrap: wrap; }
+.status b { color: var(--ink); font-weight: 500; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; background: #b8892f; vertical-align: 1px; }
+.dot.ok { background: #3f7a52; }
+
+section { padding: 84px 0 0; }
+h2 { font: 44px/1.05 var(--serif); margin: 0 0 14px; }
+.sub { color: var(--muted); max-width: 36em; margin: 0 0 40px; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+.step { padding: 26px 28px 8px 0; }
+.step + .step { padding-left: 28px; border-left: 1px solid var(--rule); }
+.step .n { font: 60px/1 var(--serif); color: var(--red); }
+.step h3 { font-size: 22px; margin: 14px 0 8px; }
+.step p { margin: 0; color: #3a2f28; }
+.aside { margin: 34px 0 0; padding: 20px 24px; background: var(--paper-2); border-left: 4px solid var(--red); max-width: 44em; }
+
+video { width: 100%; border-radius: 4px; background: var(--night); display: block; }
+
+.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.why div { background: var(--paper-2); padding: 26px; border-radius: 4px; }
+.why h3 { font: 26px/1.1 var(--serif); margin: 0 0 10px; }
+.why p { margin: 0; color: #3a2f28; font-size: 16.5px; }
+
+pre { background: var(--night); color: #e9e2d4; font: 14.5px/1.7 var(--mono); padding: 24px 26px; border-radius: 4px; overflow-x: auto; margin: 0; }
+pre .c { color: #8a9a8c; }
+.builders { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: start; }
+.builders ul { padding-left: 18px; margin: 0; }
+.builders li { margin-bottom: 10px; }
+code { font: 0.88em var(--mono); background: var(--paper-2); padding: 1px 5px; border-radius: 3px; }
+
+.limits { columns: 2; column-gap: 48px; padding-left: 18px; margin: 0; }
+.limits li { margin-bottom: 12px; break-inside: avoid; }
+
+footer { margin-top: 96px; padding: 34px 0 48px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--muted); display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+@media (max-width: 860px) {
+  .hero, .builders { grid-template-columns: 1fr; }
+  .cards { height: 300px; max-width: 360px; }
+  .cards img.box { width: 250px; }
+  .cards img.b2 { left: 50px; top: 140px; }
+  pre { font-size: 12.5px; padding: 18px; }
+  .steps, .why { grid-template-columns: 1fr; }
+  .step + .step { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
+  .limits { columns: 1; }
+  nav a:not(.gh) { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="mark" href="/"><img src="/img/stamp.svg" alt="">Sealbox</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#demo">Demo</a>
+      <a href="#builders">For builders</a>
+      <a class="gh" href="https://github.com/tuenguyenhd/sealbox">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">A GNOT box for any Gno wallet</p>
+      <h1>Pass it on.<br><em>Open it once.</em></h1>
+      <p class="lede">Sealbox puts GNOT in a box that is a standard NFT. It can change hands as many times as you like. Whoever holds it can open it, once, and the coins go to them.</p>
+      <div class="actions">
+        <a class="btn solid" href="#demo">Watch the 90-second demo</a>
+        <a class="btn" href="https://github.com/tuenguyenhd/sealbox">Read the code</a>
+      </div>
+    </div>
+    <div class="cards" aria-label="Two box cards, drawn by the contract">
+      <img class="box b1" src="/img/box-3.svg" alt="Box card #3: 2 GNOT, ready to open">
+      <img class="box b2" src="/img/box-2.svg" alt="Box card #2: 5 GNOT, note: For Carol, with love">
+    </div>
+  </div>
+
+  <div class="status">
+    <span><span class="dot ok"></span><b>Code:</b> open source, 17 tests passing</span>
+    <span><span class="dot"></span><b>Onyx testnet:</b> waiting for approval</span>
+    <span><span class="dot"></span><b>Mainnet:</b> after Dec 16</span>
+  </div>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="sub">Three calls, all on-chain. The box cards above are drawn by the contract itself, from a rehearsal on a local chain.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Seal</h3><p>Send GNOT with a short note. You get a box, which is a GRC721 token in your wallet.</p></div>
+      <div class="step"><div class="n">2</div><h3>Pass it on</h3><p>Transfer it like any NFT, or sell it, or raffle it. The coins stay put. Anyone can check the amount without opening it.</p></div>
+      <div class="step"><div class="n">3</div><h3>Open</h3><p>The holder opens it. The token is burned and everything inside goes to them. Nobody else can open it, and it opens only once.</p></div>
+    </div>
+    <p class="aside">At Lunar New Year, a red envelope can change hands twice before anyone opens it. Sealbox gives GNOT the same property.</p>
+  </section>
+
+  <section id="demo">
+    <h2>See it in 90 seconds</h2>
+    <p class="sub">Alice seals 8 GNOT, hands the box to Bob, Bob hands it to Carol, and Carol opens it. The product shots are a local-chain rehearsal; mainnet shots follow the deploy.</p>
+    <video controls preload="none" poster="/img/og.png" src="/media/sealbox-demo.mp4"></video>
+  </section>
+
+  <section>
+    <h2>Why it fits Gno.land</h2>
+    <p class="sub">Gno.land asks for small, readable code that can be finished. Sealbox aims for that.</p>
+    <div class="why">
+      <div><h3>A wallet can hold it</h3><p>Each box is a standard GRC721 token. Its TokenURI is the box card as an image, the format the Adena wallet uses for NFTs.</p></div>
+      <div><h3>Reuse it in ten lines</h3><p>The raffle realm in the repo gives boxes away as prizes with the same Approve and TransferFrom calls any NFT uses.</p></div>
+      <div><h3>Small and finished</h3><p>About 650 lines for the package and the realm. It has no admin key, no upgrade path and no fees. The code that pays you is the code you can read.</p></div>
+    </div>
+  </section>
+
+  <section id="builders">
+    <div class="builders">
+      <div>
+        <h2>For builders</h2>
+        <p class="sub" style="margin-bottom:20px">Everything is a plain function call on the realm.</p>
+        <ul>
+          <li><code>Seal(note, notBefore)</code> with GNOT attached</li>
+          <li><code>TopUp(id)</code> adds coins to a box</li>
+          <li><code>Contents(id)</code> reads a box without opening it</li>
+          <li><code>Open(id)</code> pays the holder and burns the token</li>
+          <li>The GRC721 calls: <code>TransferFrom</code>, <code>Approve</code>, <code>OwnerOf</code>, <code>TokenURI</code></li>
+        </ul>
+      </div>
+      <pre><span class="c"># seal 5 GNOT with a note</span>
+gnokey maketx call -pkgpath $PKG -func Seal \
+  -args "for dinner" -args 0 -send 5000000ugnot $NET alice
+
+<span class="c"># hand box #1 to Bob, unopened</span>
+gnokey maketx call -pkgpath $PKG -func TransferFrom \
+  -args $ALICE -args $BOB -args 1 $NET alice
+
+<span class="c"># Bob opens it and receives the 5 GNOT</span>
+gnokey maketx call -pkgpath $PKG -func Open -args 1 $NET bob</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2>Limits</h2>
+    <p class="sub">Worth knowing before you put coins in a box.</p>
+    <ul class="limits">
+      <li>Opening a box is a normal transaction, so the holder needs a little GNOT for the fee.</li>
+      <li>Boxes hold GNOT only. GRC20 tokens are on the roadmap.</li>
+      <li>It has not been audited. Use small amounts.</li>
+      <li>Mainnet paths are permanent, so a fix ships at a new path rather than an update.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Built for the Gnome Tavern hackathon on Gno.land. The idea comes from Bearer on NEAR.</span>
+    <span><a href="https://github.com/tuenguyenhd/sealbox">github.com/tuenguyenhd/sealbox</a></span>
+  </footer>
+</div>
+</body>
+</html>
