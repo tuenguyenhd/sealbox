@@ -140,28 +140,41 @@ func cardDataURI(x sealbox.Box, owner address, height int64) string {
 }
 
 func cardCanvas(x sealbox.Box, owner address, height int64) *svg.Canvas {
+	// Paper card with the Sealbox mark: a wax seal over a red band, the band
+	// drawn as an S. Fonts are generic families so wallets render it as is.
 	c := svg.NewCanvas(360, 200)
-	c.AddStyle("text", "font-family:sans-serif")
-	c.AddStyle(".big", "font-size:30px;font-weight:bold")
-	c.AddStyle(".small", "font-size:12px")
+	c.AddStyle("text", "font-family:Georgia,'Times New Roman',serif")
+	c.AddStyle(".id", "font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:1.5px")
+	c.AddStyle(".big", "font-size:34px")
+	c.AddStyle(".note", "font-size:14px;font-style:italic")
+	c.AddStyle(".small", "font-family:Helvetica,Arial,sans-serif;font-size:11px")
+	c.AddStyle(".band", "fill:none;stroke:#c8281e;stroke-width:7.6;stroke-linejoin:round")
 	c.Append(
-		svg.NewRectangle(0, 0, 360, 200, "#1f2a44"),
-		svg.NewRectangle(166, 0, 28, 200, "#e8a33d"),
-		svg.NewRectangle(0, 86, 360, 28, "#e8a33d"),
-		svg.NewText(20, 40, "SEALBOX #"+strconv.FormatUint(x.ID, 10), "#ffffff").WithClass("small"),
-		svg.NewText(20, 75, gnot(x.Amount), "#ffffff").WithClass("big"),
-		svg.NewText(20, 150, "held by "+short(owner), "#c9d1e6").WithClass("small"),
+		svg.NewRectangle(0, 0, 360, 200, "#f2eadb"),
+		svg.NewRectangle(262, 0, 28, 200, "#c8281e"),
+		svg.NewPath(sealOutline, "#c8281e"),
+		svg.NewPath("M253.7 80.6 L295.4 77.7 L298.3 119.4 L256.6 122.3Z", "#f2eadb"),
+		svg.NewPath("M299.3 84.7 L269.7 86.7 A6.8 6.8 0 0 0 270.7 100.4 L281.3 99.6 A6.8 6.8 0 0 1 282.3 113.3 L252.7 115.3", "none").WithClass("band"),
+		svg.NewText(22, 36, "SEALBOX #"+strconv.FormatUint(x.ID, 10), "#c8281e").WithClass("id"),
+		svg.NewText(22, 82, gnot(x.Amount), "#1b1512").WithClass("big"),
 	)
-	status := "ready to open"
-	if x.NotBefore > height {
-		status = "locked until block " + strconv.FormatInt(x.NotBefore, 10)
-	}
-	c.Append(svg.NewText(20, 175, status, "#c9d1e6").WithClass("small"))
 	if x.Note != "" {
-		c.Append(svg.NewText(210, 150, xmlText(clip(x.Note, 18)), "#ffffff").WithClass("small"))
+		c.Append(svg.NewText(22, 114, xmlText("“"+clip(x.Note, 26)+"”"), "#3a2f28").WithClass("note"))
 	}
+	status, color := "ready to open", "#6b5d52"
+	if x.NotBefore > height {
+		status, color = "locked until block "+strconv.FormatInt(x.NotBefore, 10), "#c8281e"
+	}
+	c.Append(
+		svg.NewText(22, 162, "held by "+short(owner), "#6b5d52").WithClass("small"),
+		svg.NewText(22, 180, status, color).WithClass("small"),
+	)
 	return c
 }
+
+// sealOutline is the wax edge of the Sealbox mark (brand/icon.svg), scaled
+// and placed for the 360x200 card.
+const sealOutline = "M315.0 97.3 C314.8 99.2 314.3 101.1 314.1 103.0 C313.9 105.0 314.1 106.9 313.8 108.8 C313.4 110.7 312.6 112.5 312.0 114.4 C311.5 116.3 311.3 118.3 310.6 120.2 C309.9 122.1 309.1 124.1 307.8 125.6 C306.4 127.1 304.2 127.8 302.6 128.9 C300.9 130.0 299.4 131.2 297.7 132.2 C296.0 133.1 294.3 134.0 292.5 134.7 C290.7 135.4 288.9 135.8 287.1 136.6 C285.3 137.4 283.6 138.9 281.7 139.4 C279.9 140.0 277.7 140.0 275.8 139.8 C273.9 139.6 271.9 138.7 270.0 138.3 C268.1 137.8 266.2 137.6 264.4 136.8 C262.7 136.1 261.1 134.9 259.4 134.0 C257.7 133.2 255.9 132.6 254.1 131.8 C252.2 131.0 250.0 130.6 248.4 129.5 C246.8 128.3 245.7 126.4 244.6 124.8 C243.4 123.2 242.3 121.5 241.5 119.7 C240.6 117.9 239.9 116.0 239.4 114.1 C239.0 112.2 239.3 110.2 238.8 108.3 C238.4 106.4 237.4 104.6 236.9 102.7 C236.5 100.8 236.0 98.8 236.1 96.8 C236.2 94.9 237.0 92.9 237.5 91.0 C238.1 89.1 238.4 87.1 239.3 85.4 C240.2 83.7 241.8 82.2 243.0 80.7 C244.3 79.3 245.7 78.1 246.8 76.5 C247.9 74.9 248.4 72.8 249.6 71.3 C250.8 69.7 252.4 68.5 253.9 67.3 C255.5 66.1 257.1 64.9 258.9 64.0 C260.6 63.1 262.5 62.1 264.4 61.7 C266.3 61.4 268.5 62.0 270.5 62.0 C272.4 61.9 274.3 61.7 276.2 61.5 C278.1 61.3 280.1 60.8 282.1 60.9 C284.0 61.0 286.0 61.7 287.9 62.2 C289.8 62.6 292.0 62.8 293.7 63.7 C295.5 64.5 297.1 65.9 298.5 67.3 C299.9 68.8 300.7 70.8 301.9 72.3 C303.2 73.8 304.8 74.9 306.0 76.3 C307.3 77.7 308.4 79.3 309.5 80.9 C310.5 82.5 311.5 84.2 312.5 85.9 C313.4 87.6 314.8 89.3 315.3 91.2 C315.7 93.1 315.2 95.3 315.0 97.3Z"
 
 // clip shortens s to n characters, adding "…" when it cuts.
 func clip(s string, n int) string {
