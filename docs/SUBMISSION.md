@@ -53,7 +53,7 @@ Keep "realm", "escrow", "gift app" and "Onyx testnet" out of the title and one-l
 - Mainnet realm: `https://gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox`
 - Testnet realm: `https://onyx.testnets.gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox`
 - Example realm: `https://gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/prizebox`
-- Repo: `<repo URL>`
+- Repo: `https://github.com/tuenguyenhd/sealbox`
 - Video: `<unlisted YouTube URL>`, not a file in the repo
 
 ## Images
@@ -74,7 +74,7 @@ Post after the mainnet deploy, from the Sealbox account. Attach the video native
 First reply:
 
 > Try it: getsealbox.xyz
-> Code (about 650 lines, 17 tests): [repo link]
+> Code (about 650 lines, 17 tests): github.com/tuenguyenhd/sealbox
 
 Tag the Gno.land account and the hackathon in a second reply, not in the post.
 

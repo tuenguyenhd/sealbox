@@ -68,6 +68,6 @@
       ]
     },
     { "id": "end", "type": "end", "name": "Sealbox", "tagline": "Pass it on. Open it once.", "duration": 5,
-      "links": ["getsealbox.xyz", "github.com/<you>/sealbox"] }
+      "links": ["getsealbox.xyz", "github.com/tuenguyenhd/sealbox"] }
   ]
 }
