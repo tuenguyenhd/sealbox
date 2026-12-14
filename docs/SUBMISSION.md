@@ -14,9 +14,9 @@ Second entry from the same team: Referral Tree (`../../reftree/docs/SUBMISSION.m
 
 | # | Item | Source | Status |
 | ---: | --- | --- | --- |
-| 1 | Live Onyx testnet link | `scripts/deploy.sh g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5 sealbox` | `p/sealbox` sent at block 1803276, waiting for Onyx's approval bot; `r/sealbox`, `r/prizebox` not sent |
+| 1 | Live Onyx testnet link | `scripts/deploy.sh g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5 sealbox` | **live** (Dec 15): `p/sealbox` block 1803276, `r/sealbox` block 1860124 (tx `HTbXY7JMCBF2UVzS7cHmmD78sYgPG6b1kXwhmCVd1no=`), `r/prizebox` block 1860153 (tx `sVZQGIcFz81E8lCAuBOkFUXiDYb0OId4jAOBW9jYzfo=`) |
 | 2 | Live mainnet link, plus two lines at the top of Details | `scripts/deploy.sh g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5 sealbox mainnet`, same key | not deployed; needs mainnet GNOT |
-| 3 | Public repo | push this folder; `build/` is ignored | not created |
+| 3 | Public repo | https://github.com/tuenguyenhd/sealbox | public |
 | 4 | Real Gno component | `p/…/sealbox`, `r/…/sealbox`, `r/…/prizebox` | 17 tests pass on v1.8.1-rc.1; full flow run on a local chain on Dec 12 |
 | 5 | README | `README.md` | drafted; links point at mainnet; fill in the repo and video links and the GIF |
 | 6 | Demo video | `docs/DEMO.md` | rough cut only; record live shots on mainnet |
@@ -52,9 +52,9 @@ Keep "realm", "escrow", "gift app" and "Onyx testnet" out of the title and one-l
 > The idea comes from Bearer (NEAR, 2026); this is the Gno.land version, built on the GRC721 standard.
 
 **Links:**
-- Mainnet realm: `https://gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox`
-- Testnet realm: `https://onyx.testnets.gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox`
-- Example realm: `https://gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/prizebox`
+- Testnet realm (live): `https://onyx.testnets.gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox`
+- Example realm (live): `https://onyx.testnets.gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/prizebox`
+- Mainnet realm (add after the deploy): `https://gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox`
 - Repo: `https://github.com/tuenguyenhd/sealbox`
 - Video: `https://youtu.be/7swIiyo1BlE`
 

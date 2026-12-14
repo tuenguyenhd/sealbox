@@ -6,7 +6,7 @@
 
 <!-- 10-second GIF here: seal, pass, pass, open. -->
 
-[Live on mainnet](https://gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox) · [Testnet](https://onyx.testnets.gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox) · [Video](https://youtu.be/7swIiyo1BlE) · [Try it in 60 seconds](#try-it-in-60-seconds) · [How it works, step by step](docs/FLOW.md)
+[Live on Onyx testnet](https://onyx.testnets.gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox) · Mainnet: deploying Dec 16–17 · [Video](https://youtu.be/7swIiyo1BlE) · [Try it in 60 seconds](#try-it-in-60-seconds) · [How it works, step by step](docs/FLOW.md)
 
 *Inspired by Bearer (NEAR Hackathon 2026), rebuilt for Gno.land as a standard GRC721.*
 
@@ -134,7 +134,7 @@ The bookkeeping also ships as a pure package, `p/g1xeju3wvf85zn2zwws7u829dtc7ztl
 
 - GNOT only. No GRC20 tokens inside a box, no partial withdrawal.
 - Opening a box costs a normal transaction fee, so a holder needs a little GNOT to open it. There is deliberately no fee-paying server.
-- Deployed on Gno.land mainnet and the Onyx testnet. Mainnet paths are permanent, so fixes ship at a new path (for example `.../v2`).
+- Live on the Onyx testnet; the Gno.land mainnet deploy follows on Dec 16–17. Mainnet paths are permanent, so fixes ship at a new path (for example `.../v2`).
 - **Not audited.** Use small amounts.
 - The prizebox winner comes from a hash of the closed entrant list: the host cannot steer it, but the last entrant can predict it. Fine for a demo or a small giveaway.
 - The owner page walks every unopened box. Pages only; no transaction does this.
