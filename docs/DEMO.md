@@ -46,8 +46,8 @@ Once Adena is checked on Onyx and shows the box card in its NFT tab, card 1 can 
 
 ### "Where it stands"
 
-- [ ] Live on Onyx testnet
-- [ ] Live on Gno.land mainnet
+- [x] Live on Onyx testnet
+- [x] Live on Gno.land mainnet
 - [x] Standard GRC721 token
 - [x] Nobody can pause or change it
 - [x] 17 tests cover every rule
@@ -58,7 +58,7 @@ Once Adena is checked on Onyx and shows the box card in its NFT tab, card 1 can 
 Use two browser profiles, each with its own Adena wallet, for the web shots. The same steps from a terminal:
 
 ```sh
-NET="-gas-fee 1000000ugnot -gas-wanted 20000000 -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land"
+NET=(-gas-fee 100000ugnot -gas-wanted 20000000 -broadcast -chainid gnoland-1 -remote https://rpc.gno.land)
 PKG=gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox
 A=<A address>; B=<B address>; C=<C address>; N=<box id printed by Seal>
 
@@ -85,7 +85,7 @@ So the raffle page at 1:30 shows a finished draw. Entry stays open for `entryBlo
 
 ```sh
 PB=gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/prizebox
-gnokey query vm/qeval -data "$PB.Address()" -remote https://rpc.onyx.testnets.gno.land   # -> PBADDR
+gnokey query vm/qeval -data "$PB.Address()" -remote https://rpc.gno.land   # -> PBADDR
 gnokey maketx call -pkgpath $PKG -func Seal -args "raffle prize" -args 0 -send 2000000ugnot $NET walletA
 gnokey maketx call -pkgpath $PKG -func Approve -args $PBADDR -args <box id> $NET walletA
 gnokey maketx call -pkgpath $PB -func Start -args <box id> -args 20 $NET walletA

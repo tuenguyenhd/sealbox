@@ -15,10 +15,10 @@ Second entry from the same team: Referral Tree (`../../reftree/docs/SUBMISSION.m
 | # | Item | Source | Status |
 | ---: | --- | --- | --- |
 | 1 | Live Onyx testnet link | `scripts/deploy.sh g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5 sealbox` | **live** (Dec 15): `p/sealbox` block 1803276, `r/sealbox` block 1860124 (tx `HTbXY7JMCBF2UVzS7cHmmD78sYgPG6b1kXwhmCVd1no=`), `r/prizebox` block 1860153 (tx `sVZQGIcFz81E8lCAuBOkFUXiDYb0OId4jAOBW9jYzfo=`) |
-| 2 | Live mainnet link, plus two lines at the top of Details | `scripts/deploy.sh g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5 sealbox mainnet`, same key | not deployed; needs mainnet GNOT |
+| 2 | Live mainnet link, plus two lines at the top of Details | `scripts/deploy.sh g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5 sealbox mainnet`, same key | **live** (Dec 16–17): `p/sealbox` block 2325783 (tx `FM83KRuPeMta8ZIQzqXUZoz9+640YSmZGuTBJQRTs1s=`), `r/sealbox` block 2330325; `r/prizebox` not deployed yet. Full flow run on Dec 17 (box 1 sealed, box 2 sealed, passed to a second wallet and opened) |
 | 3 | Public repo | https://github.com/tuenguyenhd/sealbox | public |
 | 4 | Real Gno component | `p/…/sealbox`, `r/…/sealbox`, `r/…/prizebox` | 17 tests pass on v1.8.1-rc.1; full flow run on a local chain on Dec 12 |
-| 5 | README | `README.md` | drafted; links point at mainnet; fill in the repo and video links and the GIF |
+| 5 | README | `README.md` | links point at mainnet; GIF still to add |
 | 6 | Demo video | `docs/DEMO.md` | rough cut only; record live shots on mainnet |
 | 7 | Short description | below | ready |
 
@@ -29,7 +29,7 @@ Mainnet deployment link: https://gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q
 Mainnet realm or package path: gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox
 ```
 
-Add these on Wednesday or Thursday after the mainnet deploy. A build submitted before that can be edited; if it fails screening, resubmit an improved build (only the newest is judged).
+Paste them as soon as the mainnet deploy is done (it is). A build submitted before that can be edited; if it fails screening, resubmit an improved build (only the newest is judged).
 
 ## Form fields
 
@@ -54,7 +54,7 @@ Keep "realm", "escrow", "gift app" and "Onyx testnet" out of the title and one-l
 **Links:**
 - Testnet realm (live): `https://onyx.testnets.gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox`
 - Example realm (live): `https://onyx.testnets.gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/prizebox`
-- Mainnet realm (add after the deploy): `https://gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox`
+- Mainnet realm (live): `https://gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox`
 - Repo: `https://github.com/tuenguyenhd/sealbox`
 - Video: `https://youtu.be/7swIiyo1BlE`
 
@@ -84,9 +84,11 @@ Tag the Gno.land account and the hackathon in a second reply, not in the post.
 
 - [x] `gno test ./gno.land/...` passes with nothing skipped, on v1.8.1-rc.1, the release Onyx runs (17 tests, 2026-12-12)
 - [x] Full flow (seal, transfer twice, refused open by A, open by C) run on a local chain, 2026-12-12; storage deposit about 0.52 GNOT per Seal, paid by the sender and refunded to whoever opens; the realm stays solvent
-- [ ] Live on Onyx; the same flow run there with real wallets; transaction links saved
+- [x] Live on Onyx (Dec 15)
+- [ ] The same flow run there with real wallets; transaction links saved
 - [ ] Build submitted on DoraHacks **before Wed Dec 16, 08:00** (placeholder video link is fine)
-- [ ] Live on mainnet with the same key; the two Details lines added at the top
+- [x] Live on mainnet with the same key (Dec 17); seal, pass and open run there
+- [ ] The two Details lines added at the top on DoraHacks
 - [ ] Repo, video and GIF placeholders filled in the README and here
 - [ ] Video under 2:00, real numbers on screen, watched once with the sound off
 - [ ] Every link opened once from a logged-out, private browser window

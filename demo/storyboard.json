@@ -59,8 +59,8 @@
     {
       "id": "status", "type": "checklist", "heading": "Where it stands", "duration": 7,
       "items": [
-        { "text": "Live on Onyx testnet", "done": false },
-        { "text": "Live on Gno.land mainnet", "done": false },
+        { "text": "Live on Onyx testnet", "done": true },
+        { "text": "Live on Gno.land mainnet", "done": true },
         { "text": "Standard GRC721 token", "done": true },
         { "text": "Nobody can pause or change it", "done": true },
         { "text": "17 tests cover every rule", "done": true },

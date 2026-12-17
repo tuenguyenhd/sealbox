@@ -6,7 +6,7 @@
 
 <!-- 10-second GIF here: seal, pass, pass, open. -->
 
-[Live on Onyx testnet](https://onyx.testnets.gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox) · Mainnet: deploying Dec 16–17 · [Video](https://youtu.be/7swIiyo1BlE) · [Try it in 60 seconds](#try-it-in-60-seconds) · [How it works, step by step](docs/FLOW.md)
+[Live on Gno.land mainnet](https://gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox) · [Onyx testnet](https://onyx.testnets.gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox) · [Video](https://youtu.be/7swIiyo1BlE) · [Try it in 60 seconds](#try-it-in-60-seconds) · [How it works, step by step](docs/FLOW.md)
 
 *Inspired by Bearer (NEAR Hackathon 2026), rebuilt for Gno.land as a standard GRC721.*
 
@@ -26,26 +26,26 @@ Sealbox turns GNOT into something you can hand over. Seal coins into a box and y
 Replace `walletA`/`walletB` with your gnokey key names. Common flags:
 
 ```sh
-NET="-gas-fee 1000000ugnot -gas-wanted 20000000 -broadcast -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land"
-# On mainnet: -chainid gnoland-1 -remote https://rpc.gno.land, and pages at https://gno.land
+NET=(-gas-fee 100000ugnot -gas-wanted 20000000 -broadcast -chainid gnoland-1 -remote https://rpc.gno.land)
+# On the Onyx testnet: -chainid onyx-1 -remote https://rpc.onyx.testnets.gno.land, and pages at https://onyx.testnets.gno.land
 PKG=gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox
 ```
 
-1. Seal 5 GNOT with a note (box ids start at 1):
+1. Seal 5 GNOT with a note. Seal prints the new box id, `N`:
    ```sh
    gnokey maketx call -pkgpath $PKG -func Seal -args "for dinner" -args 0 -send 5000000ugnot $NET walletA
    ```
-2. Look inside without opening: `https://onyx.testnets.gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox:box/1`, or
+2. Look inside without opening: `https://gno.land/r/g1xeju3wvf85zn2zwws7u829dtc7ztl2529q4yd5/sealbox:box/<N>`, or
    ```sh
-   gnokey query vm/qeval -data "$PKG.Contents(1)" -remote https://rpc.onyx.testnets.gno.land
+   gnokey query vm/qeval -data "$PKG.Contents(<N>)" -remote https://rpc.gno.land
    ```
 3. Hand it over with a plain GRC721 transfer:
    ```sh
-   gnokey maketx call -pkgpath $PKG -func TransferFrom -args <A-address> -args <B-address> -args 1 $NET walletA
+   gnokey maketx call -pkgpath $PKG -func TransferFrom -args <A-address> -args <B-address> -args <N> $NET walletA
    ```
 4. Open it as the new holder:
    ```sh
-   gnokey maketx call -pkgpath $PKG -func Open -args 1 $NET walletB
+   gnokey maketx call -pkgpath $PKG -func Open -args <N> $NET walletB
    ```
 
 Or do all of it from the web: the realm's pages have Seal, Top up, Transfer and Open links that open in Adena.
@@ -134,7 +134,7 @@ The bookkeeping also ships as a pure package, `p/g1xeju3wvf85zn2zwws7u829dtc7ztl
 
 - GNOT only. No GRC20 tokens inside a box, no partial withdrawal.
 - Opening a box costs a normal transaction fee, so a holder needs a little GNOT to open it. There is deliberately no fee-paying server.
-- Live on the Onyx testnet; the Gno.land mainnet deploy follows on Dec 16–17. Mainnet paths are permanent, so fixes ship at a new path (for example `.../v2`).
+- Live on Gno.land mainnet and the Onyx testnet. Mainnet paths are permanent, so fixes ship at a new path (for example `.../v2`).
 - **Not audited.** Use small amounts.
 - The prizebox winner comes from a hash of the closed entrant list: the host cannot steer it, but the last entrant can predict it. Fine for a demo or a small giveaway.
 - The owner page walks every unopened box. Pages only; no transaction does this.
